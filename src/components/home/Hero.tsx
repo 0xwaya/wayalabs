@@ -2,21 +2,13 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { CAL_BOOKING_URL } from "@/lib/booking";
 import { NewCustomerNote } from "@/components/offers/NewCustomerNote";
+import HeroMark from "@/components/home/HeroMark";
 
 export default function Hero() {
   return (
     <section className="relative min-h-[90vh] flex items-center grid-bg overflow-hidden">
       <div className="relative max-w-7xl mx-auto px-6 py-24">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/logos/wayalabs-mark.png"
-          alt=""
-          width={1130}
-          height={714}
-          fetchPriority="high"
-          decoding="async"
-          className="mb-10 h-auto w-full max-w-xl"
-        />
+        <HeroMark />
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs text-[var(--muted)] mb-8">
           <span className="w-1.5 h-1.5 rounded-full bg-[#f3f4f6] animate-pulse" />
           Lead systems and platforms
