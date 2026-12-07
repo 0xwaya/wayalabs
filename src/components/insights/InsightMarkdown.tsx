@@ -2,6 +2,7 @@ import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Components } from "react-markdown";
+import { isValidElement, type ReactNode } from "react";
 import { isSafeHref, isSafeSitePath } from "@/lib/safe-url";
 
 /** Intrinsic sizes for public assets referenced by Insights markdown. */
@@ -21,6 +22,13 @@ function figureCaptionKind(text: string): "figure" | "kicker" | null {
   if (/^(Figure|Infographic)\s+\d/i.test(text)) return "figure";
   if (/^\d{2}\s*·/.test(text)) return "kicker";
   return null;
+}
+
+function isMermaidBlock(children: ReactNode): boolean {
+  return (
+    isValidElement<{ className?: string }>(children) &&
+    /\blanguage-mermaid\b/.test(children.props.className ?? "")
+  );
 }
 
 const components: Components = {
@@ -70,7 +78,7 @@ const components: Components = {
     return (
       <a
         href={href}
-        className="underline underline-offset-2 decoration-[var(--border)] hover:text-[var(--foreground)]"
+        className="underline underline-offset-2 decoration-[var(--border)] hover:text-[var(--foreground)] [overflow-wrap:anywhere]"
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
       >
@@ -125,11 +133,19 @@ const components: Components = {
       {children}
     </td>
   ),
-  pre: ({ children }) => (
-    <pre className="my-6 max-w-full overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 text-xs leading-relaxed">
-      {children}
-    </pre>
-  ),
+  pre: ({ children }) => {
+    const mermaid = isMermaidBlock(children);
+    return (
+      <div className="my-6 max-w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+        {mermaid ? (
+          <p className="px-4 pt-3 text-[11px] font-semibold uppercase tracking-widest text-[var(--muted)]">
+            Diagram (Mermaid source)
+          </p>
+        ) : null}
+        <pre className="max-w-full overflow-x-auto p-4 text-xs leading-relaxed">{children}</pre>
+      </div>
+    );
+  },
   code: ({ children, className }) => {
     if (className) {
       return <code className="font-mono text-[11px]">{children}</code>;

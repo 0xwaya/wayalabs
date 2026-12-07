@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { pageOpenGraph } from "@/lib/seo";
+import { ogImages, pageOpenGraph, serializeJsonLd, SITE_ORIGIN } from "@/lib/seo";
 import Link from "next/link";
 import { CAL_BOOKING_URL } from "@/lib/booking";
 import { NewCustomerNote } from "@/components/offers/NewCustomerNote";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, FileDown } from "lucide-react";
-import { categoryColors, insightPosts } from "@/lib/data/insights";
+import { categoryColors, insightPosts, type InsightPost } from "@/lib/data/insights";
 import { InsightMarkdown } from "@/components/insights/InsightMarkdown";
 import { isSafeSitePath } from "@/lib/safe-url";
 
@@ -17,12 +17,77 @@ export function generateStaticParams() {
   return insightPosts.map((post) => ({ slug: post.slug }));
 }
 
+function articleJsonLd(post: InsightPost) {
+  const url = `${SITE_ORIGIN}/insights/${post.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    author: post.authorProfile
+      ? {
+          "@type": "Person",
+          name: post.authorProfile.name,
+          jobTitle: post.authorProfile.jobTitle,
+          worksFor: { "@type": "Organization", name: "Wayalabs", url: SITE_ORIGIN },
+        }
+      : { "@type": "Organization", name: "Wayalabs", url: SITE_ORIGIN },
+    publisher: {
+      "@type": "Organization",
+      name: "Wayalabs",
+      url: SITE_ORIGIN,
+      logo: { "@type": "ImageObject", url: `${SITE_ORIGIN}/apple-touch-icon.png` },
+    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+    image: ogImages.map((image) => `${SITE_ORIGIN}${image.url}`),
+    articleSection: post.category,
+    ...(post.tags?.length ? { keywords: post.tags.join(", ") } : {}),
+    inLanguage: "en-US",
+  };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = insightPosts.find((item) => item.slug === slug);
 
   if (!post) {
     return {};
+  }
+
+  if (post.publishedAt) {
+    const canonical = `${SITE_ORIGIN}/insights/${slug}`;
+    const authorName = post.authorProfile?.name ?? post.author ?? "Wayalabs";
+    return {
+      title: post.title,
+      description: post.excerpt,
+      keywords: post.tags,
+      authors: [{ name: authorName }],
+      alternates: { canonical },
+      openGraph: {
+        type: "article",
+        siteName: "Wayalabs",
+        locale: "en_US",
+        url: canonical,
+        title: post.title,
+        description: post.excerpt,
+        images: ogImages,
+        publishedTime: post.publishedAt,
+        modifiedTime: post.publishedAt,
+        authors: [authorName],
+        section: post.category,
+        tags: post.tags,
+      },
+      twitter: {
+        card: "summary_large_image",
+        creator: "@wayalabs",
+        title: post.title,
+        description: post.excerpt,
+        images: ogImages.map((image) => ({ url: image.url, alt: image.alt })),
+      },
+    };
   }
 
   return {
@@ -46,6 +111,12 @@ export default async function InsightDetailPage({ params }: Props) {
 
   return (
     <div className="min-h-screen">
+      {post.publishedAt ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd(post)) }}
+        />
+      ) : null}
       <section className="py-20 px-6 grid-bg border-b border-[var(--border)]">
         <div className="max-w-4xl mx-auto">
           <Link
@@ -66,6 +137,7 @@ export default async function InsightDetailPage({ params }: Props) {
           <p className="text-lg text-[var(--muted)] leading-relaxed mb-6">{post.excerpt}</p>
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--muted)]">
+            {post.author ? <span>By {post.author}</span> : null}
             <span>{post.date}</span>
             <span className="flex items-center gap-1">
               <Clock size={11} /> {post.readTime}
