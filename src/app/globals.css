@@ -61,6 +61,21 @@ body {
   background-size: 64px 64px;
 }
 
+/* Hero logo video: the clip's background is graded to the page color, and
+   "lighten" lets the grid show through it. The mask feathers the crop edges. */
+.hero-mark {
+  display: block;
+  mix-blend-mode: lighten;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
+}
+
 /* Glow effects */
 .glow-blue {
   box-shadow: 0 0 40px rgba(215, 219, 227, 0.15);
