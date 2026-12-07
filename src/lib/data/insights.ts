@@ -1,4 +1,5 @@
 import { aiPoliciesUsChina2026Body } from "@/content/insights/ai-policies-us-china-2026";
+import { aiPolicyFragmentedWorldDec2026Body } from "@/content/insights/ai-policy-fragmented-world-dec-2026";
 
 export type InsightPost = {
   slug: string;
@@ -8,6 +9,12 @@ export type InsightPost = {
   readTime: string;
   date: string;
   accent: string;
+  /** Optional ISO date (YYYY-MM-DD). Posts that set it also get article metadata and JSON-LD. */
+  publishedAt?: string;
+  /** Optional byline for article metadata. Defaults to Wayalabs. */
+  author?: string;
+  /** Optional keywords for article metadata. */
+  tags?: string[];
   /** Optional root-relative public path, e.g. /research/....pdf. Must pass isSafeSitePath. */
   pdfUrl?: string;
   /** Optional markdown body, rendered only on the slug page via InsightMarkdown (no raw HTML). */
@@ -22,6 +29,50 @@ export type InsightPost = {
 };
 
 export const insightPosts: InsightPost[] = [
+  {
+    slug: "ai-policy-fragmented-world-dec-2026",
+    title: "AI policy in a fragmented world: governance, the US-China race, and practical guardrails",
+    excerpt:
+      "A fact-checked look at global AI governance, the US-China race, and US policy moves through December 7, 2026, mapped to project-level guardrails.",
+    category: "Strategy",
+    readTime: "16 min read",
+    date: "Dec 7, 2026",
+    publishedAt: "2026-12-07",
+    author: "Wayalabs",
+    tags: [
+      "AI Policy",
+      "AI Governance",
+      "US-China",
+      "Export Controls",
+      "AI Safety",
+      "Guardrails",
+      "Strategy",
+    ],
+    accent: "#c5cad3",
+    body: aiPolicyFragmentedWorldDec2026Body,
+    sections: {
+      context:
+        "There is no global AI rulebook. The US relies on voluntary commitments and export controls, China on state direction and the new WAICO bloc, and the EU on the AI Act, whose high-risk duties are now delayed to 2027 and 2028. In the US, BAAJA became law on December 3, a SAFE AI Act discussion draft appeared on December 2, and the Nvidia–Megaspeed affair reached the Senate. The UK chose non-binding principles over a new law.",
+      approach:
+        "Across these regimes, the same controls keep recurring: human approval, evaluations, incident reporting, and the ability to stop a system. We build them in at project scale. Every project starts with architecture, data boundaries, and acceptance criteria. Chatbots use approved sources and hand off to a person. Agent work stays behind tool permissions and review before consequential actions.",
+      checklist: [
+        "Write down data boundaries and acceptance criteria before building",
+        "Gate payments, outbound messages, publishing, and record changes behind a person",
+        "Log requests and agent traces by default",
+        "Define an escalation path and a way to switch the system off",
+        "Record where each model comes from and how it is licensed",
+        "Give agents narrow, logged, revocable tool access",
+      ],
+      metrics: [
+        "Share of consequential actions with recorded approval",
+        "Evaluation pass rate against acceptance criteria",
+        "Time from incident to escalation",
+        "Share of model and vendor origins documented",
+      ],
+      takeaway:
+        "Pledges and drafts are signals, not law. Build the controls they share now, and a rule change becomes paperwork instead of a rebuild.",
+    },
+  },
   {
     slug: "ai-policies-us-china-2026",
     title: "The US–China AI Race: models, compute, chips, and practical guardrails (November 2026)",

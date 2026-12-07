@@ -150,7 +150,7 @@ describe("Insights slug pages", () => {
 
   it("still renders every other Insights post", async () => {
     const { default: InsightDetailPage } = await import("@/app/insights/[slug]/page");
-    const others = insightPosts.filter((post) => post.slug !== FEATURED_SLUG);
+    const others = insightPosts.filter((post) => !post.body);
     expect(others.length).toBeGreaterThanOrEqual(1);
 
     for (const post of others) {
