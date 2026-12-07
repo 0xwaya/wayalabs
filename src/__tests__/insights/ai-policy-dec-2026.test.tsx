@@ -51,6 +51,34 @@ describe("AI policy Dec 2026 insight", () => {
     expect(container.querySelectorAll("ol li").length).toBeGreaterThanOrEqual(60);
   });
 
+  it("shows the byline and keeps internal process notes and first person out of the article", async () => {
+    expect(post?.author).toBe("Edward Mercado, Founder of Wayalabs");
+    const { default: InsightDetailPage } = await import("@/app/insights/[slug]/page");
+    const ui = await InsightDetailPage({ params: Promise.resolve({ slug: SLUG }) });
+    const { container } = render(ui);
+    expect(container.textContent).toContain("By Edward Mercado, Founder of Wayalabs");
+    const text = container.textContent ?? "";
+    expect(text).not.toMatch(/draft-for-review|original draft|characters missing|rebuilt from sources/i);
+    expect(post!.body).not.toMatch(/\bI (?:did|could|found|understood)\b/);
+    expect(post!.body).not.toContain("Edward");
+    const source = readFileSync(
+      path.join(process.cwd(), "src/content/insights", `${SLUG}.md`),
+      "utf8",
+    );
+    expect(source).toMatch(/^author: "Edward Mercado, Founder of Wayalabs"$/m);
+    expect(source).not.toMatch(/^status:/m);
+  });
+
+  it("permanently redirects the November research note to this article", async () => {
+    const { default: nextConfig } = await import("../../../next.config");
+    const redirects = await nextConfig.redirects!();
+    expect(redirects).toContainEqual({
+      source: "/research/ai-policy-fragmented-world-nov-2026",
+      destination: `/insights/${SLUG}`,
+      permanent: true,
+    });
+  });
+
   it("emits Article JSON-LD with the canonical URL", async () => {
     const { default: InsightDetailPage } = await import("@/app/insights/[slug]/page");
     const ui = await InsightDetailPage({ params: Promise.resolve({ slug: SLUG }) });
@@ -61,7 +89,12 @@ describe("AI policy Dec 2026 insight", () => {
     expect(data["@type"]).toBe("Article");
     expect(data.datePublished).toBe("2026-12-07");
     expect(data.mainEntityOfPage["@id"]).toBe(CANONICAL);
-    expect(data.author.name).toBe("Wayalabs");
+    expect(data.author).toMatchObject({
+      "@type": "Person",
+      name: "Edward Mercado",
+      jobTitle: "Founder",
+      worksFor: { "@type": "Organization", name: "Wayalabs" },
+    });
   });
 
   it("sets canonical, Open Graph, and Twitter metadata", async () => {
@@ -75,6 +108,7 @@ describe("AI policy Dec 2026 insight", () => {
       url: CANONICAL,
       title: post!.title,
       publishedTime: "2026-12-07",
+      authors: ["Edward Mercado"],
     });
     expect(meta.twitter).toMatchObject({ card: "summary_large_image", title: post!.title });
   });

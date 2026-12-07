@@ -26,7 +26,14 @@ function articleJsonLd(post: InsightPost) {
     description: post.excerpt,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
-    author: { "@type": "Organization", name: post.author ?? "Wayalabs", url: SITE_ORIGIN },
+    author: post.authorProfile
+      ? {
+          "@type": "Person",
+          name: post.authorProfile.name,
+          jobTitle: post.authorProfile.jobTitle,
+          worksFor: { "@type": "Organization", name: "Wayalabs", url: SITE_ORIGIN },
+        }
+      : { "@type": "Organization", name: "Wayalabs", url: SITE_ORIGIN },
     publisher: {
       "@type": "Organization",
       name: "Wayalabs",
@@ -52,11 +59,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (post.publishedAt) {
     const canonical = `${SITE_ORIGIN}/insights/${slug}`;
+    const authorName = post.authorProfile?.name ?? post.author ?? "Wayalabs";
     return {
       title: post.title,
       description: post.excerpt,
       keywords: post.tags,
-      authors: [{ name: post.author ?? "Wayalabs" }],
+      authors: [{ name: authorName }],
       alternates: { canonical },
       openGraph: {
         type: "article",
@@ -68,7 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         images: ogImages,
         publishedTime: post.publishedAt,
         modifiedTime: post.publishedAt,
-        authors: [post.author ?? "Wayalabs"],
+        authors: [authorName],
         section: post.category,
         tags: post.tags,
       },
@@ -129,6 +137,7 @@ export default async function InsightDetailPage({ params }: Props) {
           <p className="text-lg text-[var(--muted)] leading-relaxed mb-6">{post.excerpt}</p>
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--muted)]">
+            {post.author ? <span>By {post.author}</span> : null}
             <span>{post.date}</span>
             <span className="flex items-center gap-1">
               <Clock size={11} /> {post.readTime}

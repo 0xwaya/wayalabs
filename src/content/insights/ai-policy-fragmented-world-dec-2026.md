@@ -4,10 +4,9 @@ slug: "ai-policy-fragmented-world-dec-2026"
 date: "2026-12-07"
 excerpt: "A fact-checked look at global AI governance, the US-China race and the latest US moves as of December 7, 2026, and how architecture-first guardrails keep AI systems accountable while the rules keep changing."
 tags: ["AI Policy", "AI Governance", "US-China", "Export Controls", "AI Safety", "Guardrails", "Strategy"]
-author: "Wayalabs"
+author: "Edward Mercado, Founder of Wayalabs"
 category: "Strategy"
 readTime: "16 min read"
-status: "draft-for-review"
 supersedes: "ai-policy-fragmented-world-nov-2026 (dated 2026-11-22)"
 ---
 
@@ -59,7 +58,7 @@ In his September 2026 General Assembly address, Secretary-General Guterres warne
 
 At home, China regulates AI through targeted rules rather than one comprehensive statute. Examples include rules on generative AI services, algorithmic recommendation, deep synthesis, AI-content labeling and, since July 15, 2026, AI companion ("anthropomorphic interaction") services [18][55]. The State Council's 2026 legislative plan calls for "accelerating comprehensive legislation" on AI, but no draft law has been published [18].
 
-Abroad, Beijing built WAICO, an intergovernmental body headquartered in Shanghai. Its 29 founding members include Russia, Brazil, Indonesia, Malaysia, Pakistan, Kazakhstan, South Africa and Kenya [9][10][11]. Indonesia's ministry describes its purpose as capacity building, access to AI services, and open, inclusive AI development under the UN framework [11]. Secondary sources report eight more signatories in late July (including Vietnam and Iran), for about 37 in all, a figure not confirmed by an official WAICO source [12]. I found no new members reported in December [59].
+Abroad, Beijing built WAICO, an intergovernmental body headquartered in Shanghai. Its 29 founding members include Russia, Brazil, Indonesia, Malaysia, Pakistan, Kazakhstan, South Africa and Kenya [9][10][11]. Indonesia's ministry describes its purpose as capacity building, access to AI services, and open, inclusive AI development under the UN framework [11]. Secondary sources report eight more signatories in late July (including Vietnam and Iran), for about 37 in all, a figure not confirmed by an official WAICO source [12]. No new members were reported in December [59].
 
 ### European Union: regulation, on a slower timetable
 
@@ -71,7 +70,7 @@ The UK has no frontier-AI bill or statutory AI regulator. On December 4, King Ch
 
 ### Competing blocs: Pax Silica and WAICO
 
-The State Department launched Pax Silica in December 2025 to secure the AI supply chain, from critical minerals and energy to chips, models and infrastructure [13][14]. It had 24 signatories after its June 2026 summit and 26 by October 23, 2026; I found no new signatory since [14][15]. On November 15, the US and nine partners signed a San Francisco Declaration that set up working groups on AI supply-chain security [16].
+The State Department launched Pax Silica in December 2025 to secure the AI supply chain, from critical minerals and energy to chips, models and infrastructure [13][14]. It had 24 signatories after its June 2026 summit and 26 by October 23, 2026; no new signatory has been reported since [14][15]. On November 15, the US and nine partners signed a San Francisco Declaration that set up working groups on AI supply-chain security [16].
 
 The two blocs barely overlap. Kazakhstan is the clearest dual member, and Singapore, a Pax Silica signatory, has reportedly been invited to join WAICO [12][13]. Asia is split: Japan, South Korea, India, the Philippines and Singapore are in Pax Silica, while Indonesia, Malaysia, Cambodia, Laos and (reportedly) Vietnam are in WAICO [11][12][13]. The next major venue for US-China AI contact is the G20 Leaders' Summit in Miami on December 14–15, where Xi is expected and AI is on the US agenda [62].
 
@@ -92,9 +91,9 @@ The two blocs barely overlap. Kazakhstan is the clearest dual member, and Singap
 
 ### Pressure points
 
-- **USCC 2026 Annual Report (November 18).** The commission says China is trying to evade export controls to obtain advanced Nvidia-class chips for "intelligentized warfare." It also says Chinese developers distill US models, often through fraudulent accounts, then release cheaper open-weight alternatives, and it recommends limits on Chinese open weights in sensitive US uses [24]. A Treasury-led idea to require US firms to disclose use of Chinese AI models was reported on November 18; I found no rule or announcement since [63].
+- **USCC 2026 Annual Report (November 18).** The commission says China is trying to evade export controls to obtain advanced Nvidia-class chips for "intelligentized warfare." It also says Chinese developers distill US models, often through fraudulent accounts, then release cheaper open-weight alternatives, and it recommends limits on Chinese open weights in sensitive US uses [24]. A Treasury-led idea to require US firms to disclose use of Chinese AI models was reported on November 18; no rule or announcement has followed since [63].
 - **Chip leakage.** At the December 3 Senate hearing, Huang said "computers are being smuggled" into China with Nvidia chips, while maintaining that Nvidia complied with export laws [46]. China's commerce ministry opposed the November 16 remote-access rule and warned of countermeasures [57].
-- **Diplomacy.** After their September summit, the two governments agreed to create an AI incident channel [27]. As of early December, I found no report that it is operating. A planned November session of the Bessent–He Lifeng AI dialogue in Shenzhen reportedly did not take place, although the leaders did agree on human involvement in military AI decisions [6][52].
+- **Diplomacy.** After their September summit, the two governments agreed to create an AI incident channel [27]. As of early December, there was no report that it is operating. A planned November session of the Bessent–He Lifeng AI dialogue in Shenzhen reportedly did not take place, although the leaders did agree on human involvement in military AI decisions [6][52].
 - **The bipolar cost.** The UN Secretary-General's warning about a "Great Fracture" into rival blocs captures the concern of many smaller states [28]. Pax Silica deals such as Paraguay's minerals-and-hydropower pact and WAICO's capacity-building offer compete for the same middle powers [11][15].
 
 ## 4. Latest US Developments (to December 7, 2026)
@@ -104,14 +103,14 @@ The two blocs barely overlap. Kazakhstan is the clearest dual member, and Singap
 - **BAAJA is law.** The Senate passed the Bipartisan American Affordability and Jobs Act, sponsored by Senator Shelley Moore Capito, 62–33 on November 19 [29]. The House accepted the Senate version without changes, 249–176, on December 1, and the President signed it on December 3 [43][42]. The White House says it will "require data center developers to pay for the electricity generation and transmission needed to power their facilities" [42]. Senate-stage reporting put the threshold at data centers above 20 MW, so check the enacted text. Grid Strategies estimated that the Senate text's transmission-pricing change would collect about $55 billion from data centers over ten years, $35 billion of it on top of current charges. That is an estimate, excludes Texas and depends on FERC rules [29][30]. The law is mainly a permitting overhaul, and critics object to its environmental rollbacks [43].
 - **Entity List and Nvidia.** On November 23, BIS added seven Megaspeed-linked entities in Malaysia, Singapore and Thailand to the Entity List [44]. Nvidia's board reinstated Huang as CEO that day, after he had resigned on November 12 [45][46]. On December 3, Huang testified publicly to the Senate Banking Committee. Committee members signaled subpoenas for Nvidia directors, and the committee voted to subpoena Commerce Secretary Lutnick if he does not appear voluntarily; he has said he will testify publicly on December 17 [46]. CNN reports, citing people briefed on the matter, that DOJ prosecutors are intensifying a criminal probe of people associated with Megaspeed; it also reports that Trump and Attorney General Todd Blanche have said Huang has no criminal liability, and that DOJ has subpoenaed Nvidia and some employees, who are cooperating [64].
 - **SAFE AI Act discussion draft.** On December 2, Representatives Beyer, Jacobs and Maloy publicly circulated draft text expanding their November 19 outline (CAISI would draft minimum requirements). It would require enforceable frontier safety frameworks, incident reporting, government-overseen evaluations with accredited third-party verifiers, a narrow emergency authority with judicial review, civil penalties and whistleblower protection. It would not generally cover startups or preempt more protective state laws, and the sponsors aim to introduce it in the next Congress [47].
-- **Accord deadlines.** On December 3, the task force and signatories reportedly agreed deadlines for audit and oversight steps (Section 2) [48]. The Super Intelligence Force's 120-day assessment, as I understood the October announcement, would land in late January or early February 2027; I did not find a dated source for the exact due date [38].
+- **Accord deadlines.** On December 3, the task force and signatories reportedly agreed deadlines for audit and oversight steps (Section 2) [48]. Based on the October announcement, the Super Intelligence Force's 120-day assessment would land in late January or early February 2027; no dated source for the exact due date was found [38].
 - **Cryptography.** On December 2, the Office of the National Cyber Director, NSA and CISA said US AI companies had disclosed discoveries affecting some cryptography in use, and assessed no immediate, widespread threat [49]. On December 5, OpenAI and Anthropic said they had separately found weaknesses in underlying mathematics while testing unreleased models, that NIST post-quantum standards are unaffected, and that they are moving their own systems to post-quantum cryptography by the first half of 2027 [49].
-- **FRONTIER Act.** H.R. 9925, the bill that would bar new state obligations on frontier developers in listed risk areas, was still in committee as of the most recent tracker I found (early November). I could not confirm reports of a revised version [58].
+- **FRONTIER Act.** H.R. 9925, the bill that would bar new state obligations on frontier developers in listed risk areas, was still in committee as of the most recent tracker available (early November). Reports of a revised version could not be confirmed [58].
 - **Defense bill.** The FY2027 NDAA is not law, and the House-passed text has no state-AI-law moratorium [65].
 
 ### States
 
-No state has lost an AI law to preemption. New York's RAISE Act takes effect January 1, 2027, requiring qualifying frontier developers to report critical safety incidents within 72 hours [66]. Colorado rewrote its 2024 AI Act; the new law is scheduled to take effect January 1, 2027, but a stipulated federal court order bars the Attorney General from starting enforcement until after a ruling on xAI's expected injunction request, and the court made no finding on the law's validity (per a tracker current to November 4; I did not check later filings) [58]. California's SB 53 already requires frontier safety plans and incident reporting. The November 16 state report's proposals for independently verified safety protocols and emergency shutdown authority are still recommendations, not law [34]. I found no new action on California's November 19 subpoena to Nvidia [33].
+No state has lost an AI law to preemption. New York's RAISE Act takes effect January 1, 2027, requiring qualifying frontier developers to report critical safety incidents within 72 hours [66]. Colorado rewrote its 2024 AI Act; the new law is scheduled to take effect January 1, 2027, but a stipulated federal court order bars the Attorney General from starting enforcement until after a ruling on xAI's expected injunction request, and the court made no finding on the law's validity (per a tracker current to November 4; later filings were not checked) [58]. California's SB 53 already requires frontier safety plans and incident reporting. The November 16 state report's proposals for independently verified safety protocols and emergency shutdown authority are still recommendations, not law [34]. No new action on California's November 19 subpoena to Nvidia has been reported [33].
 
 ### Earlier in November (unchanged)
 
@@ -183,17 +182,16 @@ At the same time, the evidence of fast-rising capability is harder to ignore, fr
 ## Notes on sources and uncertainty
 
 - Many events are days old (December 1–6), and details may change. The G20 summit, the December 9, 10 and 17 hearings, and the accord deadlines are still ahead.
-- The **accord deadlines** come from a single Semafor report quoting one administration official. I could not confirm them in a primary document [48].
+- The **accord deadlines** come from a single Semafor report quoting one administration official. We could not confirm them in a primary document [48].
 - The **~$55B BAAJA figure** is one consultancy's estimate of the Senate text; the House passed that text unchanged, but the figure depends on FERC rulemaking and data-center growth, and excludes Texas [30][43].
-- **BAAJA's data-center threshold** (20 MW) comes from Senate-stage reporting; I did not check the enacted text [29].
+- **BAAJA's data-center threshold** (20 MW) comes from Senate-stage reporting; we did not check the enacted text [29].
 - **AISI's cyber result** was obtained with safeguards disabled, in a simulated network without active defenders, and with a misconfiguration giving the models a head start. One news headline called it an "encryption" test; the primary source describes a cyber range [50]. The separate cryptography disclosures are described by agencies and the labs in general terms only [49].
 - **Kimi K3 benchmark claims** are largely self-reported by Moonshot [21]. **The 250+ Chinese AI computing centers** is a 2024 trade-press count [41]. **WAICO membership beyond the 29 founders** comes from secondary sources [12].
 - **The US-China incident channel and the Shenzhen dialogue** rely on independent trackers and analysts, not official statements [27][52].
 - **The 879,868 chip approvals** are licenses as of May 11, 2026, not shipments [35].
-- **UK details** (the Dumfries House event, the business secretary's remarks) come from news reports; I did not find primary UK government statements [51].
+- **UK details** (the Dumfries House event, the business secretary's remarks) come from news reports; we did not find primary UK government statements [51].
 - The **Colorado and NY RAISE details** come partly from law-firm and tracker summaries [58][66].
 - **Wayalabs descriptions** are quoted from wayalabs.com as of December 7, 2026 [40].
-- Edward's original draft reached the November review with about 2,100 characters missing; that passage was rebuilt from sources.
 
 ## Sources
 

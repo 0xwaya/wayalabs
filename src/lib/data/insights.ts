@@ -11,8 +11,10 @@ export type InsightPost = {
   accent: string;
   /** Optional ISO date (YYYY-MM-DD). Posts that set it also get article metadata and JSON-LD. */
   publishedAt?: string;
-  /** Optional byline for article metadata. Defaults to Wayalabs. */
+  /** Optional visible byline, e.g. "Name, Title". Defaults to Wayalabs in metadata. */
   author?: string;
+  /** Optional structured author for JSON-LD (a Person who works for Wayalabs). */
+  authorProfile?: { name: string; jobTitle: string };
   /** Optional keywords for article metadata. */
   tags?: string[];
   /** Optional root-relative public path, e.g. /research/....pdf. Must pass isSafeSitePath. */
@@ -38,7 +40,8 @@ export const insightPosts: InsightPost[] = [
     readTime: "16 min read",
     date: "Dec 7, 2026",
     publishedAt: "2026-12-07",
-    author: "Wayalabs",
+    author: "Edward Mercado, Founder of Wayalabs",
+    authorProfile: { name: "Edward Mercado", jobTitle: "Founder" },
     tags: [
       "AI Policy",
       "AI Governance",

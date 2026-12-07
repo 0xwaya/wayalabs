@@ -42,6 +42,11 @@ const nextConfig: NextConfig = {
         destination: "/offers",
         permanent: true,
       },
+      {
+        source: "/research/ai-policy-fragmented-world-nov-2026",
+        destination: "/insights/ai-policy-fragmented-world-dec-2026",
+        permanent: true,
+      },
     ];
   },
   async headers() {
